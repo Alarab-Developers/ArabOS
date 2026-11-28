@@ -31,10 +31,10 @@ $(ESP): FORCE
 		exit 1; \
 	fi; \
 	mkdir -p المقلع; \
-		tar -cf "$(SYSARCHIVE)" -C "$(SYSTEM_DIR)" الاعدادات الخدمات الوحدات نعناع.صورة; \
+		tar -cf "$(SYSARCHIVE)" -C "$(SYSTEM_DIR)" الاعدادات الخدمات الوحدات; \
 	echo "تم إنشاء $(SYSARCHIVE)"; \
 	rm -f "$(ESP)"; \
-	dd if=/dev/zero of="$(ESP)" bs=1M count=80; \
+	dd if=/dev/zero of="$(ESP)" bs=1M count=200; \
 	mkfs.vfat -F 32 -n "ArabOS" "$(ESP)"; \
 	echo "إنشاء مجلدات EFI..."; \
 	mmd -i "$(ESP)" ::EFI; \
